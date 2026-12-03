@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page settings -->
+  <meta charset="UTF-8" />
+  <!-- This line makes the page responsive on phones and tablets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Records Manager</title>
+
+  <!-- Link to our CSS file -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <header class="page-header">
+    <h1>Student Records Manager</h1>
+    <p>Add, edit and delete records using a dynamic form and table.</p>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== FORM SECTION ===== -->
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Add New Record</h2>
+
+      <!-- Success / info message (hidden until needed) -->
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+
+      <!-- novalidate: we do our own validation with JavaScript -->
+      <form id="recordForm" novalidate>
+
+        <div class="form-grid">
+
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="e.g. Ali Khan" autocomplete="name" />
+            <small class="error" id="fullNameError"></small>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="e.g. ali@example.com" autocomplete="email" />
+            <small class="error" id="emailError"></small>
+          </div>
+
+          <!-- Phone -->
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" inputmode="numeric" maxlength="16" placeholder="e.g. +923001234567" autocomplete="tel" />
+            <small class="error" id="phoneError"></small>
+          </div>
+
+          <!-- Address -->
+          <div class="form-group">
+            <label for="address">Home Address</label>
+            <input type="text" id="address" placeholder="e.g. 12 Main Street, Karachi" autocomplete="street-address" />
+            <small class="error" id="addressError"></small>
+          </div>
+
+        </div>
+
+        <!-- Form buttons -->
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn btn-primary">Submit</button>
+          <!-- Cancel button only appears while editing -->
+          <button type="button" id="cancelBtn" class="btn btn-secondary hidden">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== TABLE SECTION ===== -->
+    <section class="card" aria-labelledby="table-title">
+      <div class="table-header">
+        <h2 id="table-title">Saved Records</h2>
+        <span class="badge" id="recordCount">0 records</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="recordsTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Address</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <!-- JavaScript adds the rows here -->
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Shown when there are no records -->
+      <p id="emptyState" class="empty-state">No records yet. Fill in the form above to add one.</p>
+    </section>
+
+  </main>
+
+  <!-- ===== DELETE CONFIRMATION POPUP ===== -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">Delete record?</h3>
+      <p id="modalText">This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" id="confirmDelete" class="btn btn-danger">Yes, delete</button>
+        <button type="button" id="cancelDelete" class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <p>Form with Dynamic Table &middot; HTML, CSS &amp; Vanilla JavaScript</p>
+  </footer>
+
+  <!-- Link to our JavaScript file (at the end so the HTML loads first) -->
+  <script src="script.js"></script>
+</body>
+</html>
